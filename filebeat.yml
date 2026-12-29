@@ -1,0 +1,80 @@
+
+---
+- name: Configure Filebeat with Docker on web servers
+  hosts: web_servers
+  become: yes
+
+  tasks:
+    - name: Create Filebeat project directory
+      file:
+        path: /opt/filebeat
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Create Filebeat data directory
+      file:
+        path: /var/lib/filebeat
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Create Filebeat configuration
+      copy:
+        dest: /opt/filebeat/filebeat.yml
+        owner: root
+        group: root
+        mode: '0644'
+        content: |
+          filebeat.inputs:
+            - type: filestream
+              id: nginx-access
+              enabled: true
+              paths:
+                - /var/log/nginx/access.log
+              fields:
+                log_type: nginx_access
+              fields_under_root: true
+
+            - type: filestream
+              id: nginx-error
+              enabled: true
+              paths:
+                - /var/log/nginx/error.log
+              fields:
+                log_type: nginx_error
+              fields_under_root: true
+
+          output.elasticsearch:
+            hosts: ["http://10.20.22.12:9200"]
+
+          setup.ilm.enabled: true
+
+          logging.level: info
+
+    - name: Create Filebeat Compose file
+      copy:
+        dest: /opt/filebeat/docker-compose.yml
+        owner: root
+        group: root
+        mode: '0644'
+        content: |
+          services:
+            filebeat:
+              image: docker.elastic.co/beats/filebeat:9.5.5
+              container_name: filebeat
+              user: root
+              restart: unless-stopped
+              command: ["--strict.perms=false"]
+              volumes:
+                - /opt/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+                - /var/log/nginx:/var/log/nginx:ro
+                - /var/lib/filebeat:/usr/share/filebeat/data
+
+    - name: Validate Filebeat Compose configuration
+      command:
+        cmd: docker compose config -q
+        chdir: /opt/filebeat
+

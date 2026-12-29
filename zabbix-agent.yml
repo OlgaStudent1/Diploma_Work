@@ -1,0 +1,60 @@
+---
+- name: Install and configure Zabbix Agent 2 on monitored servers
+  hosts: bastion_servers:web_servers:logging:kibana
+  become: yes
+
+  vars:
+    zabbix_server: "zabbix.ru-central1.internal"
+
+  tasks:
+    - name: Install required packages
+      apt:
+        name:
+          - apt-transport-https
+          - wget
+          - gnupg
+        state: present
+        update_cache: yes
+
+    - name: Download Zabbix repository package
+      get_url:
+        url: https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest+ubuntu22.04_all.deb
+        dest: /tmp/zabbix-release.deb
+        mode: '0644'
+
+    - name: Install Zabbix repository
+      apt:
+        deb: /tmp/zabbix-release.deb
+
+    - name: Update apt package cache
+      apt:
+        update_cache: yes
+
+    - name: Install Zabbix Agent 2
+      apt:
+        name: zabbix-agent2
+        state: present
+
+    - name: Configure Zabbix Server for passive checks
+      lineinfile:
+        path: /etc/zabbix/zabbix_agent2.conf
+        regexp: '^#?\s*Server='
+        line: "Server={{ zabbix_server }}"
+
+    - name: Configure Zabbix Server for active checks
+      lineinfile:
+        path: /etc/zabbix/zabbix_agent2.conf
+        regexp: '^#?\s*ServerActive='
+        line: "ServerActive={{ zabbix_server }}"
+
+    - name: Configure agent hostname
+      lineinfile:
+        path: /etc/zabbix/zabbix_agent2.conf
+        regexp: '^#?\s*Hostname='
+        line: "Hostname={{ inventory_hostname }}"
+
+    - name: Enable and restart Zabbix Agent 2
+      service:
+        name: zabbix-agent2
+        state: restarted
+        enabled: yes

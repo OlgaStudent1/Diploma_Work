@@ -1,0 +1,27 @@
+---
+- name: Deploy diploma static website
+  hosts: web_servers
+  become: yes
+
+  tasks:
+    - name: Ensure Nginx is installed
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Copy website files to Nginx document root
+      copy:
+        src: ../../site/
+        dest: /var/www/html/
+        owner: www-data
+        group: www-data
+        mode: '0644'
+        directory_mode: '0755'
+
+    - name: Ensure Nginx is running and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: yes

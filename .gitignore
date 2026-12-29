@@ -1,0 +1,44 @@
+# Terraform working directory
+.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Terraform variable files (may contain secrets)
+*.tfvars
+*.tfvars.json
+
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Local override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Credentials and private keys
+*.pem
+*.key
+*.json.key
+credentials
+credentials.json
+.env
+.env.*
+
+# Ansible sensitive files
+ansible/vault_password
+
+# Terraform plan files
+*.tfplan
+plan.out
+
+# Ansible temporary files
+*.retry
+
+# Ansible Vault password files
+vault_password
+.vault_password

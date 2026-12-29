@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Отказоустойчивая облачная инфраструктура на базе Yandex Cloud">
+    <title>Cloud Infrastructure | Diploma Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <a class="logo" href="#home"><span>◆</span> CLOUD SYSTEM</a>
+        <nav>
+            <a href="#about">О проекте</a>
+            <a href="#architecture">Архитектура</a>
+            <a href="#monitoring">Мониторинг</a>
+            <a href="#reliability">Надёжность</a>
+        </nav>
+        <span class="status"><i></i> Infrastructure project</span>
+    </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <div class="eyebrow"><span></span> YANDEX CLOUD · DIPLOMA PROJECT</div>
+        <h1>Облачная инфраструктура.<br><span>Надёжность в каждом узле.</span></h1>
+        <p class="hero-text">
+            Проектирование и развёртывание отказоустойчивой инфраструктуры
+            веб-приложения с централизованным мониторингом, сбором логов
+            и автоматическим резервным копированием.
+        </p>
+        <div class="hero-actions">
+            <a class="btn primary" href="#architecture">Изучить архитектуру <span>→</span></a>
+            <a class="btn secondary" href="#about">О проекте</a>
+        </div>
+        <div class="hero-stats">
+            <div><strong>6</strong><span>виртуальных машин</span></div>
+            <div><strong>2</strong><span>веб-сервера</span></div>
+            <div><strong>24/7</strong><span>контроль инфраструктуры</span></div>
+        </div>
+    </div>
+    <div class="hero-glow"></div>
+</section>
+
+<section class="section" id="about">
+    <div class="container">
+        <div class="section-label">01 / О ПРОЕКТЕ</div>
+        <h2>Инфраструктура, созданная<br>для стабильной работы</h2>
+        <p class="section-intro">
+            Цель проекта — построить масштабируемую и отказоустойчивую
+            облачную среду для размещения веб-сайта. Инфраструктура
+            разворачивается средствами Terraform и Ansible в Yandex Cloud.
+        </p>
+        <div class="cards">
+            <article class="card">
+                <div class="card-icon">◈</div>
+                <h3>Автоматизация</h3>
+                <p>Terraform управляет облачными ресурсами, Ansible автоматизирует установку и настройку сервисов.</p>
+            </article>
+            <article class="card">
+                <div class="card-icon">⌁</div>
+                <h3>Отказоустойчивость</h3>
+                <p>Два веб-сервера в разных зонах доступности и балансировка входящего трафика.</p>
+            </article>
+            <article class="card">
+                <div class="card-icon">◉</div>
+                <h3>Наблюдаемость</h3>
+                <p>Мониторинг состояния серверов и централизованный сбор журналов событий.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section architecture" id="architecture">
+    <div class="container">
+        <div class="section-label">02 / АРХИТЕКТУРА</div>
+        <h2>Все компоненты работают вместе</h2>
+        <p class="section-intro">
+            Сетевая инфраструктура построена на базе единой виртуальной сети.
+            Внутренние серверы используют приватные адреса, а доступ к ним
+            организован через предусмотренные сетевые узлы.
+        </p>
+        <div class="diagram">
+            <div class="diagram-node external">
+                <span class="node-symbol">◎</span>
+                <div><strong>Пользователь</strong><small>Входящий HTTP-трафик</small></div>
+            </div>
+            <div class="connector">↓</div>
+            <div class="diagram-node balancer">
+                <span class="node-symbol">⇄</span>
+                <div><strong>Application Load Balancer</strong><small>Распределение запросов</small></div>
+            </div>
+            <div class="connector">↓</div>
+            <div class="web-nodes">
+                <div class="diagram-node web">
+                    <span class="node-symbol">▣</span>
+                    <div><strong>Web Server A</strong><small>Nginx · Zone D</small></div>
+                </div>
+                <div class="diagram-node web">
+                    <span class="node-symbol">▣</span>
+                    <div><strong>Web Server B</strong><small>Nginx · Zone E</small></div>
+                </div>
+            </div>
+            <div class="service-nodes">
+                <div class="service-node"><b>Zabbix</b><small>Мониторинг</small></div>
+                <div class="service-node"><b>Elasticsearch</b><small>Хранение логов</small></div>
+                <div class="service-node"><b>Kibana</b><small>Анализ логов</small></div>
+            </div>
+        </div>
+        <p class="diagram-note">Логическая схема компонентов проекта. Фактическое размещение и доступность сервисов определяются конфигурацией Yandex Cloud.</p>
+    </div>
+</section>
+
+<section class="section" id="monitoring">
+    <div class="container">
+        <div class="section-label">03 / МОНИТОРИНГ И ЛОГИ</div>
+        <h2>Полный контроль системы</h2>
+        <p class="section-intro">
+            Мониторинг и анализ событий помогают своевременно обнаруживать
+            отклонения в работе инфраструктуры.
+        </p>
+        <div class="cards">
+            <article class="card tool-card">
+                <div class="tool-top"><span class="tool-mark zabbix">Z</span><span class="tool-type">MONITORING</span></div>
+                <h3>Zabbix</h3>
+                <p>Сбор метрик CPU, оперативной памяти, дисков и сетевых интерфейсов. Контроль доступности серверов.</p>
+                <span class="tool-link">Infrastructure metrics ↗</span>
+            </article>
+            <article class="card tool-card">
+                <div class="tool-top"><span class="tool-mark elastic">E</span><span class="tool-type">LOG STORAGE</span></div>
+                <h3>Elasticsearch</h3>
+                <p>Централизованное хранение журналов доступа и ошибок веб-серверов Nginx.</p>
+                <span class="tool-link">Centralized logging ↗</span>
+            </article>
+            <article class="card tool-card">
+                <div class="tool-top"><span class="tool-mark kibana">K</span><span class="tool-type">VISUALIZATION</span></div>
+                <h3>Kibana</h3>
+                <p>Поиск, фильтрация и визуальный анализ событий, поступающих из веб-серверов.</p>
+                <span class="tool-link">Log analytics ↗</span>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section reliability" id="reliability">
+    <div class="container reliability-grid">
+        <div>
+            <div class="section-label">04 / НАДЁЖНОСТЬ</div>
+            <h2>Готовность к<br>непредвиденным ситуациям</h2>
+            <p class="section-intro">
+                Проект предусматривает сетевую изоляцию внутренних ресурсов,
+                централизованное наблюдение и регулярное резервное копирование.
+            </p>
+        </div>
+        <div class="reliability-list">
+            <div><span>01</span><div><b>Распределение нагрузки</b><small>Балансировка запросов между веб-серверами.</small></div></div>
+            <div><span>02</span><div><b>Контроль состояния</b><small>Мониторинг ресурсов и доступности сервисов.</small></div></div>
+            <div><span>03</span><div><b>Сбор журналов</b><small>Централизованный анализ access.log и error.log.</small></div></div>
+            <div><span>04</span><div><b>Резервное копирование</b><small>Ежедневные снимки дисков с хранением до семи копий.</small></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="contact">
+    <div class="container contact-content">
+        <div class="section-label">CLOUD INFRASTRUCTURE PROJECT</div>
+        <h2>Технологии для<br><span>надёжного будущего.</span></h2>
+        <p>Yandex Cloud · Terraform · Ansible · Nginx · Zabbix · Elastic Stack</p>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a class="logo" href="#home"><span>◆</span> CLOUD SYSTEM</a>
+        <span>Diploma project · 2026</span>
+        <a href="#home">Наверх ↑</a>
+    </div>
+</footer>
+
+</body>
+</html>

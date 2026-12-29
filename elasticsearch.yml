@@ -1,0 +1,67 @@
+---
+- name: Configure Elasticsearch server
+  hosts: logging
+  become: yes
+
+  vars:
+    elasticsearch_version: "9.6.0"
+
+  tasks:
+    - name: Install required packages
+      apt:
+        name:
+          - apt-transport-https
+          - wget
+          - gnupg
+        state: present
+        update_cache: yes
+
+    - name: Download Elasticsearch GPG key
+      get_url:
+        url: https://artifacts.elastic.co/GPG-KEY-elasticsearch
+        dest: /tmp/GPG-KEY-elasticsearch
+        mode: '0644'
+
+    - name: Install Elasticsearch signing key
+      command:
+        cmd: gpg --dearmor --output /usr/share/keyrings/elasticsearch-keyring.gpg /tmp/GPG-KEY-elasticsearch
+        creates: /usr/share/keyrings/elasticsearch-keyring.gpg
+
+    - name: Add Elasticsearch repository
+      apt_repository:
+        repo: "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/9.x/apt stable main"
+        filename: elasticsearch-9.x
+        state: present
+        update_cache: yes
+
+    - name: Install Elasticsearch
+      apt:
+        name: "elasticsearch={{ elasticsearch_version }}"
+        state: present
+
+    - name: Configure Elasticsearch
+      copy:
+        dest: /etc/elasticsearch/elasticsearch.yml
+        content: |
+          cluster.name: diploma-logs
+          node.name: elasticsearch
+          network.host: 0.0.0.0
+          http.port: 9200
+          discovery.type: single-node
+          xpack.security.enabled: false
+        owner: root
+        group: elasticsearch
+        mode: '0660'
+      notify: Restart Elasticsearch
+
+    - name: Enable and start Elasticsearch
+      service:
+        name: elasticsearch
+        state: started
+        enabled: yes
+
+  handlers:
+    - name: Restart Elasticsearch
+      service:
+        name: elasticsearch
+        state: restarted
